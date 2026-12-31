@@ -864,13 +864,13 @@
     var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
     for (var i = 0; i < els.length; i++) {
       if (pro.contains(els[i]) || !els[i].offsetParent) continue;
-      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+      var tx = els[i].textContent; if (/できません|ませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/ました|完了/.test(tx))) return true;
     }
     return false;
   }
   function proVisible() {
     var r = pro.getBoundingClientRect();
-    return r.top < innerHeight && r.bottom > 0;
+    return r.top < innerHeight * 0.8 && r.bottom > 0; // 下に少しかかるだけなら「見えていない」とみなす(2026-12-17)
   }
   function show(trigger) {
     if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
